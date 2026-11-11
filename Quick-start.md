@@ -1,7 +1,7 @@
-**Hello World on a NanoPi R76S.** Take a [NanoPi R76S](https://www.friendlyelec.com/index.php?route=product/product&product_id=303) out of the box, flash it, run your first app on it, then change the app. It takes about 10 minutes.
+**Hello World on a NanoPi R76S.** Take a [NanoPi R76S](https://www.friendlyelec.com/index.php?route=product/product&product_id=303) out of the box, flash it, run your first app on it, change the app, then install it all onto the R76S's eMMC so it runs without the SD card. It takes about 15 minutes.
 
 **You need:**
-- the R76S, connected to your network, with a screen on its HDMI port;
+- the R76S, with eMMC storage, connected to your network and with a screen on its HDMI port;
 - a microSD card of 2 GB or more;
 - on your Linux computer: [Go](https://go.dev/dl/) and [Apptainer](https://apptainer.org/docs/admin/main/installation.html#install-from-pre-built-packages).
 
@@ -75,13 +75,15 @@ from example
 
 This project is in [ramekin-app-example](https://github.com/ascension-association/ramekin-app-example).
 
-The device keeps its firmware up to date from the official firmware's channel. A firmware update restarts the device more than once, so expect your app to be briefly unavailable a few times while it installs. A new app version runs only after it starts cleanly; otherwise the device goes back to the previous one.
-
-**7. Optional: run without the SD card.** If your R76S has eMMC storage, install onto it. The device keeps its identity and app, then powers off; remove the card and power it on.
+**7. Install onto the eMMC.** So far the R76S runs from the SD card. Install it onto its built-in eMMC storage so it no longer needs the card. It keeps its identity, settings and app. Type the device's name when asked to confirm.
 
 ```sh
-ramekin device install example --to emmc      # add --overwrite to erase an OS already on the eMMC
+ramekin device install example --to emmc
 ```
+
+If the eMMC already holds an operating system, the command stops and says it needs `--overwrite`. Run it again with `--overwrite` to erase that system and install. Writing takes a few minutes. Then the device powers off: remove the SD card and power it on again. It starts from the eMMC, and your app runs as before. Keep the card as a fallback.
+
+The device keeps its firmware up to date from the official firmware's channel. A firmware update restarts the device more than once, so expect your app to be briefly unavailable a few times while it installs. A new app version runs only after it starts cleanly; otherwise the device goes back to the previous one.
 
 **Next:**
 - **Get alerts for new vulnerabilities:** see [Vulnerability scanning and alerts](Vulnerability-scanning-and-alerts).
