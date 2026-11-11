@@ -42,8 +42,15 @@ ramekin device claim example
 ```sh
 ramekin build
 ramekin push example
-ramekin logs example -f
 ```
+
+**6. Watch it in the dashboard.** The fleet dashboard shows your device's health, the releases it keeps, its CPU, memory and disk use, and its logs. Start it in a second terminal, in the `example` directory. It opens in your browser and runs until you press Ctrl-C.
+
+```sh
+ramekin --dashboard                         # http://127.0.0.1:8099/
+```
+
+The `example` card shows *Healthy* and the release you just pushed. Click **Logs** on the card. A panel opens at the bottom of the page and follows the device's logs: your app's output, mixed with ramekind's own messages. Every 10 seconds, the app prints:
 
 ```
  _   _      _ _
@@ -55,13 +62,14 @@ ramekin logs example -f
 from example
 ```
 
-**6. Change it and push again.**
+**7. Change it and push again.** Back in the first terminal, keeping the dashboard open:
 
 ```sh
 sed -i 's/figlet "Hello"/figlet "Hello World"/' app.sh
 ramekin build && ramekin push example
-ramekin logs example -f
 ```
+
+When the push finishes, the new version is running, and the **Logs** panel shows its output. It keeps following across pushes:
 
 ```
  _   _      _ _        __        __         _     _
@@ -73,17 +81,11 @@ ramekin logs example -f
 from example
 ```
 
+The card now lists this release as running, with the one from step 5 below it. Click **Switch** next to the step 5 release to put "Hello" back on the device, and watch the output change again. For everything the dashboard shows, see [Fleet dashboard](Ship-to-a-fleet-of-devices#fleet-dashboard).
+
 This project is in [ramekin-app-example](https://github.com/ascension-association/ramekin-app-example).
 
 The device keeps its firmware up to date from the official firmware's channel. A firmware update restarts the device more than once, so expect your app to be briefly unavailable a few times while it installs. A new app version runs only after it starts cleanly; otherwise the device goes back to the previous one.
-
-**7. See it in the dashboard.** The fleet dashboard shows your device's health, the releases it keeps, and its CPU, memory and disk use. It opens in your browser and refreshes every 5 seconds.
-
-```sh
-ramekin --dashboard                         # http://127.0.0.1:8099/
-```
-
-The `example` card shows *Healthy* and the release it's running, from your push in step 6, with the one from step 5 listed below it. Click **Logs** on the card to follow the device's output, then click **Switch** next to the step 5 release to put "Hello" back on the device and watch the output change. Press Ctrl-C to stop the dashboard. For everything the dashboard shows, see [Fleet dashboard](Ship-to-a-fleet-of-devices#fleet-dashboard).
 
 **8. Optional: run without the SD card.** If your R76S has eMMC storage, install onto it. The device keeps its identity and app, then powers off; remove the card and power it on.
 
