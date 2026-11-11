@@ -13,6 +13,8 @@ The examples assume an arm64 board, which is the default `platform`. For a PC or
 
 ```sh
 go install github.com/ascension-association/ramekin/cmd/ramekin@latest
+go install github.com/anchore/syft/cmd/syft@latest
+go install github.com/anchore/grype/cmd/grype@latest
 ramekin init hello-world --mode overlay && cd hello-world
 ramekin keys generate
 ramekin overlay init                          # pulls wolfi-base, creates overlay.img

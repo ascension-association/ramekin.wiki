@@ -5,11 +5,15 @@
 - a microSD card of 2 GB or more;
 - on your Linux computer: [Go](https://go.dev/dl/) and [Apptainer](https://apptainer.org/docs/admin/main/installation.html).
 
-**1. Install the CLI.**
+**1. Install the CLI and the vulnerability scanners.** [`syft`](https://github.com/anchore/syft) lists what's in each image and [`grype`](https://github.com/anchore/grype) checks it for known vulnerabilities. Ramekin scans every build with them. `go install` puts all three in `~/go/bin`, which needs to be on your `PATH`.
 
 ```sh
 go install github.com/ascension-association/ramekin/cmd/ramekin@latest
+go install github.com/anchore/syft/cmd/syft@latest
+go install github.com/anchore/grype/cmd/grype@latest
 ```
+
+`ramekin build` and `ramekin push` stop with an error if either scanner is missing. `--no-scan` skips the scan, but don't use it for anything you ship: the scan is what keeps known vulnerabilities off your devices.
 
 **2. Flash the firmware.** Download the [official R76S firmware](https://github.com/ascension-association/firmware.r76s) and write it to the card. Replace `/dev/sdX` with your card; this erases it.
 
@@ -36,8 +40,8 @@ ramekin device claim example
 **5. Build the app and push it to the device.**
 
 ```sh
-ramekin build --no-scan
-ramekin push example --no-scan
+ramekin build
+ramekin push example
 ramekin logs example -f
 ```
 
@@ -55,7 +59,7 @@ from example
 
 ```sh
 sed -i 's/figlet "Hello"/figlet "Hello World"/' app.sh
-ramekin build --no-scan && ramekin push example --no-scan
+ramekin build && ramekin push example
 ramekin logs example -f
 ```
 
@@ -80,7 +84,7 @@ ramekin device install example --to emmc      # add --overwrite to erase an OS a
 ```
 
 **Next:**
-- **Scan for vulnerabilities:** install [`syft`](https://github.com/anchore/syft) and [`grype`](https://github.com/anchore/grype), then drop `--no-scan`.
+- **Get alerts for new vulnerabilities:** see [Vulnerability scanning and alerts](Vulnerability-scanning-and-alerts).
 - **Ship to a fleet:** publish releases that every device installs itself (see [Ship to a fleet of devices](Ship-to-a-fleet-of-devices)).
 - **Watch devices:** `ramekin --dashboard` shows every device (see [Fleet dashboard](https://github.com/ascension-association/ramekin#fleet-dashboard) in the README).
 - **Other boards and techniques:** see the [wiki home page](Home).

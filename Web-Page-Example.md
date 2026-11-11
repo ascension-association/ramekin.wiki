@@ -1,6 +1,6 @@
 Serve a web page from a device with [nginx](https://nginx.org), described in an Apptainer definition file. Then change it and push the update straight to a development device, without publishing a release. Each build takes a few seconds.
 
-It needs Go, Apptainer and [`gok`](https://gokrazy.org/quickstart/), which builds and flashes an OS image for this one device. `syft` and `grype` are optional: without them, pass `--no-scan` to `build` and `push`.
+It needs Go, Apptainer, [`syft`](https://github.com/anchore/syft) and [`grype`](https://github.com/anchore/grype) (see step 1 of the [Quick start](Quick-start)), and [`gok`](https://gokrazy.org/quickstart/), which builds and flashes an OS image for this one device.
 
 **1. Create a project.**
 
