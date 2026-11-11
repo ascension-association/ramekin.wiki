@@ -1,4 +1,7 @@
-Guides and reference for [Ramekin](https://github.com/ascension-association/ramekin). New here? Start with the [Quick start](https://github.com/ascension-association/ramekin#quick-start-hello-world-on-a-nanopi-r76s) in the README.
+Guides and reference for [Ramekin](https://github.com/ascension-association/ramekin). New here? Start with the [Quick start](Quick-start).
+
+**Getting started**
+- [Quick start](Quick-start)
 
 **Examples**
 - [Web Page Example](Web-Page-Example)

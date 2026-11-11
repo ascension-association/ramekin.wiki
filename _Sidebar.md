@@ -1,5 +1,8 @@
 **[Home](Home)**
 
+**Getting started**
+- [Quick start](Quick-start)
+
 **Examples**
 - [Web Page Example](Web-Page-Example)
 - [Advanced Example](Advanced-Example)
