@@ -5,7 +5,7 @@ The container shares the device's network, so it can't use ports the device alre
 | 8181 | gokrazy dashboard (`http://<device>:8181/`) and its update API |
 | 8095 | ramekind API (`push`, `logs`, `status`), set by `listen` in device.json |
 
-`ramekin device init` sets `"Update": {"HTTPPort": "8181"}` in the instance config. gok uses that setting both to configure the device and to connect to it.
+The fleet dashboard's **GK** button links there for devices that have a gokrazy password (official firmware has none, so its gokrazy dashboard only answers on the device itself). `ramekin device init` sets `"Update": {"HTTPPort": "8181"}` in the instance config. gok uses that setting both to configure the device and to connect to it.
 
 Update the device's OS or agent with `ramekin device update <device>`. It runs `gok update` for you.
 

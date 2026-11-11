@@ -83,7 +83,7 @@ The device keeps its firmware up to date from the official firmware's channel. A
 ramekin --dashboard                         # http://127.0.0.1:8099/
 ```
 
-The `example` card shows *Healthy* and the release it's running, from your push in step 6, with the one from step 5 listed below it. Click **Switch** next to the step 5 release to put "Hello" back on the device. `ramekin logs example -f` in another terminal shows the change. Press Ctrl-C to stop the dashboard. For everything the dashboard shows, see [Fleet dashboard](Ship-to-a-fleet-of-devices#fleet-dashboard).
+The `example` card shows *Healthy* and the release it's running, from your push in step 6, with the one from step 5 listed below it. Click **Logs** on the card to follow the device's output, then click **Switch** next to the step 5 release to put "Hello" back on the device and watch the output change. Press Ctrl-C to stop the dashboard. For everything the dashboard shows, see [Fleet dashboard](Ship-to-a-fleet-of-devices#fleet-dashboard).
 
 **8. Optional: run without the SD card.** If your R76S has eMMC storage, install onto it. The device keeps its identity and app, then powers off; remove the card and power it on.
 
