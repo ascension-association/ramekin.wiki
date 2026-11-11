@@ -31,7 +31,7 @@ ramekin init example && cd example
 ramekin keys generate
 ```
 
-**4. Claim the device.** Its screen now shows **Pairing code 123456**. This command finds the R76S on your network and asks for that code: type the 6 digits. Or pass it directly: `ramekin device claim example --code 123456`. The code proves you have the device in hand, and once claimed, the device trusts only your project's key. The device picks a new code each time it starts, so use the one on the screen now.
+**4. Claim the device.** In this example, assume the screen shows **Pairing code 123456**. Either use the code below to find the R76S on your network and type the 6 digits or pass it directly: `ramekin device claim example --code 123456`. The code proves you have the device in hand, and once claimed, the device trusts only your project's key. The device picks a new code each time it starts, so use the one on the screen now.
 
 ```sh
 ramekin device claim example
