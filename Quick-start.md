@@ -15,6 +15,8 @@ go install github.com/anchore/grype/cmd/grype@latest
 
 `ramekin build` and `ramekin push` stop with an error if either scanner is missing. `--no-scan` skips the scan, but don't use it for anything you ship: the scan is what keeps known vulnerabilities off your devices.
 
+To update Ramekin later, run `ramekin update`. `ramekin version` shows which version you have, and other commands mention it when a newer release is out.
+
 **2. Flash the firmware.** Download the [official R76S firmware](https://github.com/ascension-association/firmware.r76s) and write it to the card. Replace `/dev/sdX` with your card; this erases it.
 
 ```sh
