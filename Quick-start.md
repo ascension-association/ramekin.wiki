@@ -1,4 +1,4 @@
-**Hello World on a NanoPi R76S.** Take a [NanoPi R76S](https://www.friendlyelec.com/index.php?route=product/product&product_id=303) out of the box, flash it, run your first app on it, then change the app. It takes about 10 minutes.
+**Hello World on a NanoPi R76S.** Take a [NanoPi R76S](https://www.friendlyelec.com/index.php?route=product/product&product_id=308) out of the box, flash it, run your first app on it, then change the app. It takes about 10 minutes.
 
 **You need:**
 - the R76S, connected to your network, with a screen on its HDMI port;
