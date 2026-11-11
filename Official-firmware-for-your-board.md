@@ -37,7 +37,7 @@ The command asks you to confirm, and the request is signed with the project key.
 **Two kinds of trust:**
 - **Firmware:** official firmware is signed with the firmware repository's key (`keys/firmware-sign.pub`). It isn't encrypted, because it contains no secrets.
 - **Apps:** they're signed with your project's key. The device takes that key from the claim, and the pairing code shows the claim comes from someone with the device in hand.
-- **No gokrazy password:** official images have none, so gokrazy's web interface is reachable only from the device itself. A password in a public image would be public. So `ramekin device update` doesn't apply to these devices: their OS comes from the firmware channel.
+- **No gokrazy password:** official images have none, so gokrazy's web interface is reachable only from the device itself. A password in a public image would be public. The fleet dashboard's **GK** button still opens it, through ramekind and the device token, once the device's firmware includes ramekin 0.3.5 or later. So `ramekin device update` doesn't apply to these devices: their OS comes from the firmware channel.
 
 **Moving devices built for your project over:** a device on your own fleet image trusts only your project's key for firmware. Point `ramekin.yaml` at the official firmware, then push one image built from your fleet image (`ramekin firmware push <device>`). That image follows the official channel and trusts its key, and the device moves to the official firmware on its own.
 
