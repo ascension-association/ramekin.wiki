@@ -5,7 +5,7 @@
 - a microSD card of 2 GB or more;
 - on your Linux computer: [Go](https://go.dev/dl/) and [Apptainer](https://apptainer.org/docs/admin/main/installation.html#install-from-pre-built-packages).
 
-**1. Install the CLI and the vulnerability scanners.** [`syft`](https://github.com/anchore/syft) lists what's in each image and [`grype`](https://github.com/anchore/grype) checks it for known vulnerabilities. Ramekin scans every build with them. `go install` puts all three in `~/go/bin`, which needs to be on your `PATH`.
+**1. Install the Ramekin CLI and the vulnerability scanners.** [`syft`](https://github.com/anchore/syft) lists what's in each image and [`grype`](https://github.com/anchore/grype) checks it for known vulnerabilities. Ramekin scans every build with them. `go install` puts all three in `~/go/bin`, which needs to be on your `PATH`.
 
 ```sh
 go install github.com/ascension-association/ramekin/cmd/ramekin@latest
