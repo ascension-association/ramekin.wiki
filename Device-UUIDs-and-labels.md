@@ -25,11 +25,16 @@ example              Q3NFR-E51A1  b8eafc38-a150-5c76-a06e-93a1fe3cccde  http://1
 **Printing a label.**
 
 ```sh
-ramekin device label example                  # writes example-label.svg
-ramekin device label example -size 40 -o labels/example.svg
+ramekin device label example                          # example-label.svg, 1.5 x 0.75 in at 300 dpi
+ramekin device label example -dpi 203                 # for a 203 dpi thermal printer
+ramekin device label example -size 38x19mm -o labels/example.svg
 ```
 
-The label is an SVG: a QR code containing just the short ID, with the short ID printed in large type under it. The device name isn't on it, since names can change. It's 30 mm wide by default; `-size` sets the width in millimetres. The short ID fits the smallest QR code (21 × 21 modules), so each module is about 1 mm on a 30 mm label. Any QR scanner or inventory app reads the ID directly. The code uses error correction level Q, so it still scans with a quarter of it scratched off.
+The label is an SVG: a QR code containing just the short ID, with the short ID printed in large type. The device name isn't on it, since names can change.
+
+- **Size:** 1.5 × 0.75 in by default, the most common IT asset sticker. `-size` takes width × height in `in` or `mm`. On a wide label the ID is to the right of the code, on two lines (`Q3NFR-` / `E51A1`); on a square or tall one it's under the code.
+- **Printer resolution:** `-dpi` sets it, 300 by default; many thermal label printers are 203. The label is laid out in printer dots, and the QR code's modules are whole dots (7 at the default size, about 0.6 mm), so it prints sharp. Print it at 100% scale, not "fit to page".
+- **Scanning:** the short ID fits the smallest QR code (21 × 21 modules), and any QR scanner or inventory app reads the ID directly. The code uses error correction level Q, so it still scans with a quarter of it scratched off.
 
 Labels made with ramekin 0.3.6 carry the full UUID instead. Reprint them to get the short ID.
 
