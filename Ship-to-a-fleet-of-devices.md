@@ -41,7 +41,7 @@ Each device polls its channel every 5 minutes, with jitter. When it finds a newe
 - **Health:** *Healthy*, *Warning* (update checks failing, or the app has restarted), *Updating* (a release is being health-checked), *Unhealthy* (the app isn't running), *Offline*, or *No release*.
 - **Releases:** what's running and the earlier releases the device keeps, each with where it came from (a channel or a push) and when it was installed.
 - **Resource use:** CPU, memory, and disk on the data partition (`/perm`). Each meter turns amber at 80% and red at 95%.
-- **Details:** uptime, last update check, app restarts and last exit, and rejected releases.
+- **Details:** uptime, last update check, app restarts and last exit, rejected releases, and the device's permanent UUID, with **Show QR code** for its label (see [Device UUIDs and labels](Device-UUIDs-and-labels)).
 
 **Live logs.** **Logs** on a device's card opens a panel at the bottom of the page that follows the device's logs, like `ramekin logs -f`: its recent lines first, then new ones as they arrive. It shows one device at a time and keeps the last 2,000 lines. While you're scrolled up it stops jumping to new lines. **Reconnect** appears if the stream drops, and **Close** or Esc stops it.
 

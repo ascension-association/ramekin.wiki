@@ -22,6 +22,7 @@ Guides and reference for [Ramekin](https://github.com/ascension-association/rame
 - [Changing device settings](Changing-device-settings)
 - [Ports, the gokrazy dashboard, and finding your device](Ports-the-gokrazy-dashboard-and-finding-your-device)
 - [Already have a gokrazy device?](Already-have-a-gokrazy-device)
+- [Device UUIDs and labels](Device-UUIDs-and-labels)
 
 **Building images**
 - [Building with a definition file or a persistent overlay](Building-with-a-definition-file-or-a-persistent-overlay)
