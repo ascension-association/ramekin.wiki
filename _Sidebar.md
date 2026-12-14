@@ -20,6 +20,7 @@
 - [Fleet image, claiming and firmware updates](Fleet-image-claiming-and-firmware-updates)
 - [Choosing a health check](Choosing-a-health-check)
 - [Changing device settings](Changing-device-settings)
+- [Sharing a device for support](Sharing-a-device-for-support)
 - [Ports, the gokrazy dashboard, and finding your device](Ports-the-gokrazy-dashboard-and-finding-your-device)
 - [Already have a gokrazy device?](Already-have-a-gokrazy-device)
 - [Device UUIDs and labels](Device-UUIDs-and-labels)
