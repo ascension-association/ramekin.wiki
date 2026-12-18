@@ -194,9 +194,11 @@ Stage: build
     export GOMODCACHE=/cache/go/mod GOCACHE=/cache/go/build
     CGO_ENABLED=0 GOOS={{ TARGETOS }} GOARCH={{ TARGETARCH }} go build -trimpath -ldflags=-s -o /todomvc .
 
-# Final stage: what runs on the device, built for its platform.
+# Final stage: what runs on the device, built for its platform. todomvc is a
+# static binary that runs no other programs, so Chainguard's static image is
+# enough: CA certificates, time zone data, and no shell or libc to patch.
 Bootstrap: docker
-From: cgr.dev/chainguard/wolfi-base:latest
+From: cgr.dev/chainguard/static:latest
 Stage: final
 
 %files from build
@@ -207,7 +209,7 @@ Stage: final
     exec /usr/bin/todomvc -addr :80 -db /data/todos.db "$@"
 ```
 
-**2. Build.** The first build takes about 30 seconds, including the vulnerability scan; rebuilds take about 10. It produces a 10 MiB SIF. On wolfi-base, expect zero findings.
+**2. Build.** The first build takes about 30 seconds, including the vulnerability scan; rebuilds take about 10. It produces a 4 MiB SIF. The static image has no shell or libc, so expect zero findings.
 
 ```sh
 ramekin build
